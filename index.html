@@ -118,8 +118,13 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
 .wb span{position:absolute;left:10px;top:8px;font:600 10px var(--f);letter-spacing:.18em;color:var(--mut)}
 .wb i{position:absolute;bottom:0;width:22%;height:46px;background:var(--bg);border:1px solid var(--line);border-bottom:0}
 .wb i:nth-of-type(1){left:7%}.wb i:nth-of-type(2){left:39%}.wb i:nth-of-type(3){left:71%}
-/* cards */
+/* cards & education */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu-card{padding:24px}
+.edu-card h3{font-size:20px;margin:8px 0 4px}
+.edu-card .inst{color:var(--ac);font-size:14px;font-weight:600;margin:0 0 10px}
+.edu-card p{margin:0;color:var(--mut);font-size:14px}
 .pc{perspective:800px;height:230px}
 .tilt{width:100%;height:100%;transition:transform .15s ease-out;transform-style:preserve-3d}
 .flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);cursor:pointer;border-radius:20px}
@@ -188,6 +193,12 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
   <div class="track" id="track"><div class="fill" id="fill"></div><div class="plr" id="plr">🚚</div></div>
 
   <section class="sec">
+    <h2 class="big rv">Education</h2>
+    <p class="sub rv d1">Academic foundation in Electrical Engineering.</p>
+    <div class="edu-grid" id="edu"></div>
+  </section>
+
+  <section class="sec">
     <h2 class="big rv">Signature Projects</h2>
     <p class="sub rv d1">Tap or press Enter to flip a card. Hover to tilt.</p>
     <div class="grid" id="projects"></div>
@@ -201,7 +212,7 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
 
   <section class="sec">
     <h2 class="big rv">Toolkit</h2>
-    <p class="sub rv d1">Skills collected along the way.</p>
+    <p class="sub rv d1">Core, technical and additional skills collected along the way.</p>
     <div class="chips rv d2" id="skills"></div>
     <div class="eb sub2 rv">Languages</div>
     <div class="chips rv" id="langs"></div>
@@ -224,20 +235,24 @@ const PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAg
 const CFG = {
   name: "Honey Sandhu",
   role: "Supervisor — Internal QA & L&D",
-  loc: "Abu Dhabi, UAE",
+  loc: "Abu Dhabi, UAE · Indian",
   tagline: "From dispatching trucks to leading 13 internal auditors & 2 trainers at Noon.com.",
   email: "Hnysandhu50@gmail.com",
   phone: "+971566345417",
   phoneDisplay: "+971 56 634 5417",
   credits: "Warehouse operations, quality assurance and people leadership.",
-  summary: "Warehouse operations and quality assurance professional with 7+ years of progressive experience in fulfilment operations, internal auditing, team leadership, training, inventory control and process improvement. Currently leading 13 internal auditors and 2 trainers at Noon.com, delivering a 20% reduction in non-compliance, 15–25% improvement in salvage recovery, and 10% gain in new-joiner performance. Skilled in WMS, BigQuery, Excel, Google Sheets and building digital dashboards and workflow tools.",
+  summary: "Warehouse operations and quality assurance professional with 7+ years of progressive experience in fulfilment operations, internal auditing, team leadership, training, inventory control and process improvement. Currently leading 13 internal auditors and 2 trainers, with experience in workforce planning, KPI monitoring, root cause analysis, stock discrepancy investigations, customer and seller complaint resolution, and operational compliance. Delivered measurable improvements including a 20% reduction in non-compliance, 15–25% improvement in salvage recovery, and a 10% improvement in new-joiner performance. Skilled in WMS, BigQuery, Excel, Google Sheets and developing digital dashboards and workflow tools.",
   chips: ["Noon.com","7+ years","Abu Dhabi, UAE"],
   card: [{n:7,s:"+",l:"years in operations"},{n:4,s:"",l:"roles held"},{n:6,s:"",l:"awards earned"},{n:15,s:"",l:"team members led"}],
   levels: [
     {title:"The Dispatcher", icon:"🚚", scene:"road", years:"11/2017 – 06/2019 · Harjas Freight Inc. · India", text:"Where the logistics journey began: keeping trucks, drivers and shipments moving on schedule.", boss:{n:"Delivery delays",hp:0,t:"Resolved ✓"}, stats:[], points:["Managed daily dispatch operations, route planning, vehicle scheduling and shipment follow-up","Coordinated with drivers, warehouse teams and customers to resolve delivery delays and operational issues","Handled billing, invoicing, attendance records, payroll inputs and employee incentive calculations","Maintained dispatch records and operational reports and supported daily workforce planning"]},
-    {title:"The Core Colleague", icon:"🔎", scene:"qa", years:"07/2020 – 01/2022 · Noon.com · Dubai, UAE", text:"Conducted independent warehouse process audits and earned promotion to Team Leader.", boss:{n:"Recurring issues",hp:0,t:"Resolved ✓"}, stats:[], points:["Conducted independent process audits across warehouse operations","Identified recurring operational issues, documented root causes and supported corrective actions","Delivered training and awareness sessions based on audit findings and process updates","Monitored SOP and 5S compliance and maintained audit records, NC reports and follow-up trackers","Promoted to Team Leader based on performance, operational knowledge and leadership capability"]},
-    {title:"The Team Leader", icon:"📦", scene:"io", years:"01/2022 – 03/2025 · Noon.com · Dubai, UAE", text:"Supervised quality assurance and training activities across fulfilment operations.", boss:{n:"Customer escalations",hp:0,t:"Resolved ✓"}, stats:[], points:["Supervised quality assurance and training activities across fulfilment operations","Assigned daily tasks, reviewed output and supported employees with process guidance and feedback","Managed customer-impacting escalations and followed up to ensure corrective actions were completed","Delivered training on SOP changes, process updates, quality standards and new system rollouts","Conducted 5S audits and maintained root cause analysis for seller and customer complaints","Coordinated cross-functional meetings with Operations and Logistics teams"]},
-    {title:"The Supervisor", icon:"🚐", scene:"yard", years:"03/2025 – Present · Noon.com · Dubai, UAE", text:"Leading 13 internal auditors and 2 trainers supporting warehouse QA, audits, and L&D.", boss:{n:"Non-compliance",hp:20,t:"−20% reduced"}, stats:[{n:15,s:"",l:"team members led"},{n:4000,s:"+",l:"employees onboarded"},{n:10,s:"%",l:"new-joiner gain"},{n:20,s:"%",l:"less non-compliance"}], points:["Lead 13 internal auditors and 2 trainers supporting audit execution, training and process compliance","Plan daily workloads, allocate responsibilities, monitor team output and coach for productivity","Reduced non-compliance by 20% through weekly performance reviews and corrective actions","Supported onboarding for 4,000+ employees, driving a 10% improvement in new-joiner performance","Improved salvage recovery by 15–25% through process changes and cross-functional coordination","Conduct 5S audits across multiple warehouses and track corrective actions to closure","Review complaints, maintain RCA and share updates via WMS, BigQuery, Excel and Google Sheets","Deliver soft-skills and behavioral training on communication, teamwork, ownership and accountability","Develop dashboards and internal digital tools using JavaScript and AI-assisted workflows"]}
+    {title:"The Core Colleague", icon:"🔎", scene:"qa", years:"07/2020 – 01/2022 · Noon.com · Dubai, UAE", text:"Conducted independent warehouse process audits and earned promotion to Team Leader.", boss:{n:"Recurring issues",hp:0,t:"Resolved ✓"}, stats:[], points:["Conducted independent process audits across warehouse operations","Identified recurring operational issues, documented root causes and supported corrective actions with operational teams","Delivered training and awareness sessions based on audit findings and process updates","Monitored SOP and 5S compliance and maintained audit records, non-conformance reports and follow-up trackers","Promoted to Team Leader based on performance, operational knowledge and leadership capability"]},
+    {title:"The Team Leader", icon:"📦", scene:"io", years:"01/2022 – 03/2025 · Noon.com · Dubai, UAE", text:"Supervised quality assurance and training activities across fulfilment operations.", boss:{n:"Customer escalations",hp:0,t:"Resolved ✓"}, stats:[], points:["Supervised quality assurance and training activities across fulfilment operations","Assigned daily tasks, reviewed output and supported employees with process guidance and performance feedback","Managed customer-impacting escalations and followed up with relevant departments to ensure corrective actions were completed","Delivered training on SOP changes, process updates, quality standards and new system rollouts","Conducted 5S audits and coached team members on process adherence and workplace standards","Maintained root cause analysis for seller and customer complaints and reported recurring trends to management","Coordinated cross-functional meetings with Operations and Logistics teams"]},
+    {title:"The Supervisor", icon:"🚐", scene:"yard", years:"03/2025 – Present · Noon.com · Dubai, UAE", text:"Leading 13 internal auditors and 2 trainers supporting warehouse QA, audits, and L&D.", boss:{n:"Non-compliance",hp:20,t:"−20% reduced"}, stats:[{n:15,s:"",l:"team members led"},{n:4000,s:"+",l:"employees onboarded"},{n:10,s:"%",l:"new-joiner gain"},{n:20,s:"%",l:"less non-compliance"}], points:["Lead 13 internal auditors and 2 trainers supporting warehouse operations, audit execution, team performance, training and process compliance","Plan daily workloads, allocate responsibilities, monitor team output and coach team members to improve productivity","Reduced non-compliance by 20% through weekly performance reviews, corrective actions and close coordination with operations teams","Supported onboarding and capability development for 4,000+ employees, contributing to a 10% improvement in new-joiner performance","Improved salvage recovery by 15–25% through process changes and cross-functional team coordination","Conduct 5S audits across multiple warehouses and track corrective actions through to closure","Review customer complaints and recurring failures, maintain root cause analysis (RCA), and share performance updates using WMS, BigQuery, Excel and Google Sheets","Deliver soft-skills and behavioral training covering communication, teamwork, ownership and accountability","Develop dashboards and internal digital tools using JavaScript and AI-assisted workflows to reduce rework, cost, processing time and manpower requirements"]}
+  ],
+  education: [
+    {deg:"Bachelor of Technology (B.Tech) — Electrical Engineering", dates:"04/2015 – 11/2018 · Punjab, India", inst:"I.K. Gujral Punjab Technical University", detail:"Final-year project: Design and Implementation of an Electrical Industry Siren System with Timer Integration."},
+    {deg:"Diploma — Technical Electrical Engineering", dates:"04/2013 – 03/2015 · Punjab, India", inst:"I.K. Gujral Punjab Technical University", detail:"Focus areas: Electrical machines, power systems, circuit design and control systems."}
   ],
   awards: [
     {t:"Best Fulfilment Performance", d:"03/2021", lv:1},
@@ -247,7 +262,7 @@ const CFG = {
     {t:"Leadership Excellence", d:"01/2025", lv:2},
     {t:"Leadership Excellence", d:"06/2026", lv:3}
   ],
-  skills: ["Warehouse & Fulfilment","Internal Audit & QA","Team Leadership","Workforce Planning","Inventory Control","Process Improvement","KPI Reporting","Root Cause Analysis (RCA)","SOP & 5S Compliance","Training & Development","Stakeholder Coordination","WMS","BigQuery","Advanced Excel","Google Sheets","JavaScript","Dashboard Reporting","AI-Assisted Digital Tools"],
+  skills: ["Warehouse & Fulfilment Operations","Internal Audit & Quality Assurance","Inventory Control & Stock Discrepancy Investigation","Process Improvement & Operational Excellence","Root Cause Analysis (RCA)","SOP & 5S Compliance","Customer & Seller Complaint Resolution","Team Leadership & Workforce Planning","KPI Reporting & Performance Management","Stakeholder Coordination","Training & Development","WMS","BigQuery","Advanced Excel","Google Sheets","JavaScript","Dashboard & Digital Tool Development","AI-Assisted Digital Tool Development","Data Analysis","Technical Reporting","AutoCAD (2D & 3D)","PLC","MEP Fundamentals"],
   langs: ["English","Hindi","Punjabi"],
   projects: [
     {name:"Audit Engine", tag:"QUALITY", blurb:"Structured 5S & process audits across multiple warehouses.", detail:"Supports cross-functional 5S audits across warehouses, with corrective actions tracked to closure and RCA kept for recurring failures.", stack:"5S · Audits · RCA"},
@@ -309,6 +324,13 @@ CFG.levels.forEach((L,i) => {
     ${L.stats.length ? `<div class="stats rv d3">${L.stats.map(t => stat(t,"stat")).join("")}</div>` : ""}
     <div class="ch rv d3"><div class="row"><span class="eb" style="color:var(--ac3)">Challenge · ${L.boss.n}</span><span class="eb">${L.boss.t}</span></div><div class="hp"><i data-hp="${L.boss.hp}"></i></div></div>`;
   track.appendChild(s);
+});
+
+CFG.education.forEach((ed,i) => {
+  const d = document.createElement("div");
+  d.className = "edu-card glass rv d" + Math.min(i+1,2);
+  d.innerHTML = `<div class="eb">${ed.dates}</div><h3>${ed.deg}</h3><p class="inst">${ed.inst}</p><p>${ed.detail}</p>`;
+  $("#edu").appendChild(d);
 });
 
 function tiltable(d,t) {
